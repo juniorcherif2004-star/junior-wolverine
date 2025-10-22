@@ -1,0 +1,187 @@
+/* Reset + layout */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.wolverine {
+  position: relative;
+  width: 320px;
+  height: 640px;
+}
+
+/* HEAD */
+.head { position: absolute; left: 50%; transform: translateX(-50%); top: 8px; width: 160px; height: 160px; }
+
+.head .face {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 36px;
+  width: 84px;
+  height: 60px;
+  background: #f6d0bf; /* peau */
+  border-radius: 0 0 8px 8px;
+}
+
+/* circular helmet */
+.head::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  width: 140px;
+  height: 140px;
+  background: #ffea4d; /* yellow */
+  border-radius: 50%;
+}
+
+/* Mask triangles */
+.mask-left, .mask-right {
+  position: absolute;
+  top: 14px; /* slightly higher so larger masks sit correctly */
+  width: 0; height: 0;
+  border-style: solid;
+}
+.mask-left {
+  left: 6px;
+  /* larger triangle for bigger goggles */
+  border-width: 66px 48px 48px 0;
+  border-color: rgba(0,0,0,0.9) transparent transparent transparent;
+  transform: rotate(-8deg);
+}
+.mask-right {
+  right: 6px;
+  border-width: 66px 0 48px 48px;
+  border-color: rgba(0,0,0,0.9) transparent transparent transparent;
+  transform: rotate(8deg);
+}
+
+/* SHOULDERS */
+.shoulder {
+  position: absolute;
+  top: 126px;
+  width: 160px;
+  height: 96px;
+  background: transparent;
+}
+
+/* left shoulder: isosceles triangle pointing left (for right hand) */
+.shoulder.left::before{
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 0; height: 0;
+  border-top: 48px solid transparent;
+  border-bottom: 48px solid transparent;
+  border-right: 80px solid #4aa0b8;
+  transform: rotate(-6deg);
+}
+
+/* right shoulder: isosceles triangle pointing right (for left hand) */
+.shoulder.right::before{
+  content: "";
+  position: absolute;
+  right: 0; top: 0;
+  width: 0; height: 0;
+  border-top: 48px solid transparent;
+  border-bottom: 48px solid transparent;
+  border-left: 80px solid #4aa0b8;
+  transform: rotate(6deg);
+}
+.shoulder.left { left: 6px; }
+.shoulder.right { right: 6px; }
+
+/* TORSO */
+.torso {
+  position: absolute;
+  top: 170px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 260px;
+  background: #ffea4d; /* yellow */
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+}
+
+/* belt / briefs */
+.belt {
+  position: absolute;
+  top: 360px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 34px;
+  background: #b0533a; /* brownish red */
+}
+.briefs {
+  position: absolute;
+  top: 352px; /* remonter pour couvrir la ceinture */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px; /* same as belt width */
+  height: 140px;
+  background: rgba(74,160,184,0.75); /* semi-transparent blue */
+  clip-path: polygon(0% 0%, 100% 0%, 50% 100%); /* triangle pointing down */
+  z-index: 9; /* above legs */
+  pointer-events: none;
+}
+
+/* let legs be visible through the semi-transparent briefs */
+.leg { z-index: 6; }
+
+/* ARMS */
+.arm {
+  position: absolute;
+  top: 220px;
+  width: 68px;
+  height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.arm .upper-arm { width: 40px; height: 90px; background: #f6d0bf; } /* skin */
+.arm .glove { width: 56px; height: 72px; background: #4aa0b8; display:flex; justify-content:center; align-items:flex-end; position:relative; overflow: visible; }
+.arm.left { left: 12px; }
+.arm.right { right: 12px; }
+
+/* claws */
+.arm .claw {
+  position: absolute;
+  width: 6px;
+  height: 220px; /* long claws that extend well below the gloves */
+  background: linear-gradient(#e9eef2, #cfd6db);
+  margin: 0;
+  z-index: 6;
+}
+
+/* claws placement inside gloves */
+.arm.left .glove .claw:nth-child(1) { left: 6px; bottom: -160px; }
+.arm.left .glove .claw:nth-child(2) { left: 22px; bottom: -160px; }
+.arm.left .glove .claw:nth-child(3) { left: 38px; bottom: -160px; }
+.arm.right .glove .claw:nth-child(1) { right: 6px; bottom: -160px; }
+.arm.right .glove .claw:nth-child(2) { right: 22px; bottom: -160px; }
+.arm.right .glove .claw:nth-child(3) { right: 38px; bottom: -160px; }
+
+/* LEGS */
+.leg {
+  position: absolute;
+  bottom: 98px; /* remontées jusqu'au triangle bleu */
+  width: 76px;
+  height: 150px;
+  background: #ffea4d; /* yellow */
+}
+.leg.left { left: 68px; clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%); }
+.leg.right { right: 68px; clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%); }
+
+/* small responsive tweak */
+@media (max-width:420px){
+  .wolverine{ transform: scale(.9); }
+}
